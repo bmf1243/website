@@ -1,5 +1,5 @@
 export default {
-	title: "Benji's Blog Corner!",
+	title: "Benji's Website (Work in Progress!)",
 	url: "https://benjaminfeldstein.com/",
 	language: "en",
 	description: "I am writing about my experiences as a naval navel-gazer.",
