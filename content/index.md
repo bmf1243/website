@@ -2,8 +2,8 @@
 const eleventyNavigation = {
 	key: "Home",
 	order: 1,
-	// Shown as a tooltip when hovering over "Home" in the menu
-	excerpt: "Refresh the ASCII art!"
+	// Shown as a tooltip when hovering over "Home" in the menu, only while on this page
+	excerpt: "Click for more ASCII art!"
 };
 ---
 <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
