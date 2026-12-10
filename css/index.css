@@ -295,7 +295,9 @@ header {
 .nav-item {
 	display: inline-block;
 }
-.nav-item a[href]:not(:hover) {
+/* Menu links never get a text underline, even on hover;
+ * the only underline is the one under the current page (below). */
+.nav-item a[href] {
 	text-decoration: none;
 }
 /* The current page's menu link gets a drawn underline (not a text underline),
@@ -312,6 +314,23 @@ header {
 	height: 1px;
 	background-color: currentColor; /* follows the link color, so it turns brown on hover too */
 	view-transition-name: nav-underline;
+	transition:
+		left .25s ease,
+		right .25s ease;
+}
+/* Hovering (or tabbing to) another menu link stretches the current underline toward it.
+ * A link to the right of the current one pulls the right end out... */
+.nav:has(.nav-item-current ~ .nav-item:is(:hover, :focus-within)) .nav-underline {
+	right: -.6em;
+}
+/* ...and a link to the left pulls the left end out. */
+.nav:has(.nav-item:is(:hover, :focus-within) ~ .nav-item-current) .nav-underline {
+	left: -.6em;
+}
+@media (prefers-reduced-motion: reduce) {
+	.nav-underline {
+		transition: none;
+	}
 }
 /* The slide between pages: the underline travels to the new link, and while it
  * travels it shrinks toward its center, then stretches back out under the new word. */
@@ -325,7 +344,7 @@ header {
 }
 @keyframes nav-underline-squish {
 	0%   { transform: scaleX(1); }
-	45%  { transform: scaleX(.5); }  /* shortest mid-flight */
+	45%  { transform: scaleX(.75); }  /* shortest mid-flight */
 	80%  { transform: scaleX(1.00); }
 	100% { transform: scaleX(1); }
 }
