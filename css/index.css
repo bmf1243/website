@@ -245,6 +245,45 @@ header {
 	text-decoration: none;
 }
 
+/* "M." expands to "Matsuo" when the M. is hovered */
+.middle-name-rest,
+.middle-name-dot {
+	display: inline-block;
+	vertical-align: bottom;
+	overflow: hidden;
+	white-space: nowrap;
+	transition:
+		max-width .45s ease,
+		opacity .45s ease;
+}
+.middle-name-rest {
+	max-width: 0;
+	opacity: 0;
+}
+.middle-name-dot {
+	max-width: 1em;
+	opacity: 1;
+}
+.middle-name:hover .middle-name-rest {
+	max-width: 4em;
+	opacity: 1;
+}
+.middle-name:hover .middle-name-dot {
+	max-width: 0;
+	opacity: 0;
+}
+/* Underlines don't carry into inline-blocks, so add them back while the title is hovered */
+.home-link:hover .middle-name-rest,
+.home-link:hover .middle-name-dot {
+	text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+	.middle-name-rest,
+	.middle-name-dot {
+		transition: none;
+	}
+}
+
 /* Nav */
 .nav {
 	display: flex;

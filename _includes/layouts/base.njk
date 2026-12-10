@@ -40,7 +40,8 @@
 		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
 
 		<header>
-			<a href="/" class="home-link">{{ metadata.title }}</a>
+			{#- Hovering the "M." expands it to "Matsuo". aria-label keeps the name read normally by screen readers. #}
+			<a href="/" class="home-link" aria-label="{{ metadata.title }}">Benjamin <span class="middle-name">M<span class="middle-name-rest">atsuo</span><span class="middle-name-dot">.</span></span> Feldstein</a>
 
 			{#- Read more about `eleventy-navigation` at https://www.11ty.dev/docs/plugins/navigation/ #}
 			<nav>
