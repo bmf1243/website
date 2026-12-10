@@ -25,6 +25,7 @@ const eleventyNavigation = {
 		var art = document.getElementById("random-art");
 		art.setAttribute("look", pick.look);
 		art.setAttribute("size", pick.size);
+		if (pick.speed) art.setAttribute("speed", pick.speed); // optional: 1 is normal, lower is slower
 		art.setAttribute("piece", pick.piece);
 	})();
 </script>

@@ -4,6 +4,30 @@ const eleventyNavigation = {
 	order: 2
 };
 ---
+<script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
+
+<a href="/references/" class="art-link" title="See where this art comes from :)"><ascii-art id="random-art"></ascii-art></a>
+
+<script eleventy:ignore>
+	(function () {
+		// Add or remove options here. Each one can have its own look and size.
+		var choices = [
+			{ piece: "orbit-window-earth", look: "binary", size: "5" },
+			{ piece: "floating-islands", look: "binary", size: "8", speed: "0.25"},
+			{ piece: "summit-cloud-sea", look: "binary", size: "5"},
+			{ piece: "fuji-dawn-lake", look: "binary", size: "5"},
+			{ piece: "meteor-shower", look: "binary", size: "9", speed: "0.5"}
+		];
+
+		var pick = choices[Math.floor(Math.random() * choices.length)];
+		var art = document.getElementById("random-art");
+		art.setAttribute("look", pick.look);
+		art.setAttribute("size", pick.size);
+		if (pick.speed) art.setAttribute("speed", pick.speed)
+		art.setAttribute("piece", pick.piece);
+	})();
+</script>
+
 <h1>Journal</h1>
 Here you can find a window to my thoughts - while they're usually transcribed on paper, 
 given time, they sometimes find their way onto here!
