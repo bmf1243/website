@@ -121,6 +121,17 @@ li {
 
 a[href] {
 	color: var(--text-color-link);
+	/* Fade to and from the hover color instead of switching instantly.
+	 * The ASCII art on the home page is drawn in its link's color, so it fades too. */
+	transition:
+		color .25s ease,
+		text-decoration-color .25s ease;
+}
+/* Skip the fade for visitors who have asked their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+	a[href] {
+		transition: none;
+	}
 }
 a[href]:visited {
 	color: var(--text-color-link-visited);

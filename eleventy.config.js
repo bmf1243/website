@@ -5,6 +5,7 @@ import pluginNavigation from "@11ty/eleventy-navigation";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 import pluginFilters from "./_config/filters.js";
+import metadata from "./_data/metadata.js";
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
@@ -109,20 +110,30 @@ export default async function(eleventyConfig) {
 		// selector: "h1,h2,h3,h4,h5,h6", // default
 	});
 
-	// Open external Markdown links (http/https) in a new tab.
-	// Internal links like [About](/about/) still open in the same tab.
-	eleventyConfig.amendLibrary("md", (mdLib) => {
-		const defaultRender = mdLib.renderer.rules.link_open
-			|| ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
-
-		mdLib.renderer.rules.link_open = (tokens, idx, options, env, self) => {
-			const token = tokens[idx];
-			const href = token.attrGet("href") || "";
-			if (/^https?:\/\//i.test(href)) {
-				token.attrSet("target", "_blank");
-				token.attrSet("rel", "noopener noreferrer");
-			}
-			return defaultRender(tokens, idx, options, env, self);
+	// Open every link to another website in a new tab, on every page:
+	// Markdown links, links in templates (like the footer), and HTML written by hand.
+	// Links within this site (like /journal/ or https://bmfeldstein.com/...) open in the same tab.
+	// A link that already sets its own target (like the resume PDF) is left as it is.
+	const siteHost = new URL(metadata.url).hostname.replace(/^www\./, "");
+	eleventyConfig.htmlTransformer.addPosthtmlPlugin("html", function externalLinksPlugin() {
+		return function (tree) {
+			tree.match({ tag: "a" }, function (node) {
+				const href = node.attrs?.href || "";
+				if (!/^(https?:)?\/\//i.test(href) || node.attrs.target) {
+					return node;
+				}
+				let host;
+				try {
+					host = new URL(href, metadata.url).hostname.replace(/^www\./, "");
+				} catch (e) {
+					return node;
+				}
+				if (host !== siteHost) {
+					node.attrs.target = "_blank";
+					node.attrs.rel = "noopener noreferrer";
+				}
+				return node;
+			});
 		};
 	});
 
