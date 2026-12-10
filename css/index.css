@@ -298,8 +298,44 @@ header {
 .nav-item a[href]:not(:hover) {
 	text-decoration: none;
 }
+/* The current page's menu link gets a drawn underline (not a text underline),
+ * so the browser can slide it from link to link when you change pages. */
 .nav a[href][aria-current="page"] {
-	text-decoration: underline;
+	position: relative;
+	text-decoration: none;
+}
+.nav-underline {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: .05em;
+	height: 1px;
+	background-color: currentColor; /* follows the link color, so it turns brown on hover too */
+	view-transition-name: nav-underline;
+}
+/* The slide between pages: the underline travels to the new link, and while it
+ * travels it shrinks toward its center, then stretches back out under the new word. */
+::view-transition-group(nav-underline) {
+	animation-duration: .4s;
+	animation-timing-function: ease-in-out;
+}
+::view-transition-image-pair(nav-underline) {
+	animation: nav-underline-squish .4s ease-in-out;
+	transform-origin: center;
+}
+@keyframes nav-underline-squish {
+	0%   { transform: scaleX(1); }
+	45%  { transform: scaleX(.5); }  /* shortest mid-flight */
+	80%  { transform: scaleX(1.00); }
+	100% { transform: scaleX(1); }
+}
+/* Skip page-change animations for visitors who have asked their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
 }
 
 /* Posts list */
