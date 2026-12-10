@@ -109,6 +109,23 @@ export default async function(eleventyConfig) {
 		// selector: "h1,h2,h3,h4,h5,h6", // default
 	});
 
+	// Open external Markdown links (http/https) in a new tab.
+	// Internal links like [About](/about/) still open in the same tab.
+	eleventyConfig.amendLibrary("md", (mdLib) => {
+		const defaultRender = mdLib.renderer.rules.link_open
+			|| ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
+
+		mdLib.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+			const token = tokens[idx];
+			const href = token.attrGet("href") || "";
+			if (/^https?:\/\//i.test(href)) {
+				token.attrSet("target", "_blank");
+				token.attrSet("rel", "noopener noreferrer");
+			}
+			return defaultRender(tokens, idx, options, env, self);
+		};
+	});
+
 	eleventyConfig.addShortcode("currentBuildDate", () => {
 		return (new Date()).toISOString();
 	});
