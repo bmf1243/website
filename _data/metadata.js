@@ -1,10 +1,10 @@
 export default {
-	title: "Benji's Website (Work in Progress!)",
+	title: "Benjamin M. Feldstein",
 	url: "https://bmfeldstein.com/",
 	language: "en",
-	description: "I am writing about my experiences as a naval navel-gazer.",
+	description: "Hi! I'm Ben - still don't know what to put here, but this'll get filled out eventually :)",
 	author: {
-		name: "Benjamin Feldstein",
+		name: "Benjamin M. Feldstein",
 		email: "benjaminfeldstein@hotmail.com",
 		url: "https://bmfeldstein.com/about-me/"
 	}
