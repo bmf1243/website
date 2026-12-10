@@ -1,14 +1,14 @@
 ---js
 const eleventyNavigation = {
-	key: "About",
-	order: 3
+	key: "Home",
+	order: 1
 };
 ---
-# About
+# Hi there!
 
-Hello :3 I am Benjamin Feldstein, and this section is still a work in progress!
+I am Benjamin Feldstein, and this section (and entire website) is still a work in progress :3
 
-<h2 data-ha-exclude>Featured in</h2>
+## *Mentions*
 
 - [RIT Esports Officially Launches Gaming Scholarships](https://reporter.rit.edu/7534/news/rit-esports-officially-launches-gaming-scholarships/) — *Reporter Magazine*, September 2025
 - [RIT to offer scholarships for successful esports program](https://spectrumlocalnews.com/nys/rochester/news/2025/05/02/rit-esports-scholarships-gaming) — *Spectrum News 1*, May 2025
