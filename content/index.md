@@ -1,12 +1,14 @@
 ---js
 const eleventyNavigation = {
 	key: "Home",
-	order: 1
+	order: 1,
+	// Shown as a tooltip when hovering over "Home" in the menu
+	excerpt: "Refresh the ASCII art!"
 };
 ---
 <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
 
-<a href="/references/" class="art-link" title="See where this art comes from"><ascii-art id="random-art"></ascii-art></a>
+<a href="/references/" class="art-link" title="See where this art comes from :)"><ascii-art id="random-art"></ascii-art></a>
 
 <script eleventy:ignore>
 	(function () {
