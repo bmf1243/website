@@ -4,34 +4,88 @@
 	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
 }
 
-/* Theme colors */
+/* Theme colors: "reading a book"
+ * Paperwhite page with black ink. Links are black too,
+ * and turn leather brown when hovered.
+ * Pastel green and plain white are small accents (header rule, selection, code).
+ */
 :root {
-	--color-gray-20: #e0e0e0;
-	--color-gray-50: #C0C0C0;
-	--color-gray-90: #333;
+	/* Palette */
+	--color-paperwhite: #fbf7ef;     /* page background (warm paperwhite) */
+	--color-white: #ffffff;
+	--color-ink: #111111;            /* black text */
+	--color-ink-soft: #4a4a4a;       /* dates, secondary text */
+	--color-leather: #a86b3d;        /* leather brown, used on hover in both modes */
+	--color-sage: #cfe3c6;           /* soft pastel green */
+	--color-sage-light: #e2eed9;
 
-	--background-color: #fff;
+	/* Older names kept so the rest of the stylesheet still works */
+	--color-gray-20: var(--color-sage);
+	--color-gray-50: #c0c0c0;
+	--color-gray-90: var(--color-ink-soft);
 
-	--text-color: var(--color-gray-90);
-	--text-color-link: #082840;
-	--text-color-link-active: #5f2b48;
-	--text-color-link-visited: #17050F;
+	--background-color: var(--color-paperwhite);
+	--code-background: var(--color-white);
+
+	--text-color: var(--color-ink);
+	--heading-color: var(--color-ink);
+	--text-color-link: var(--color-ink);
+	--text-color-link-active: var(--color-leather);
+	--text-color-link-visited: var(--color-ink);
+
+	--selection-background: var(--color-sage);
+	--selection-color: var(--color-ink);
 
 	--syntax-tab-size: 2;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--color-gray-20: #e0e0e0;
-		--color-gray-50: #C0C0C0;
-		--color-gray-90: #dad8d8;
+/* Light mode is the default, even when the visitor's device is set to dark mode.
+ * This also keeps scrollbars and form controls light. */
+:root {
+	color-scheme: light;
+}
 
-		/* --text-color is assigned to --color-gray-_ above */
-		--text-color-link: #1493fb;
-		--text-color-link-active: #6969f7;
-		--text-color-link-visited: #a6a6f8;
+/* Dark mode: turned on with the toggle button in the header.
+ * Near-black page, off-white text, links use the same leather brown hover as light mode. */
+:root[data-theme="dark"] {
+	color-scheme: dark;
 
-		--background-color: #15202b;
+	--color-gray-20: #4f6b4a;
+	--color-gray-50: #6a6a6a;
+	--color-gray-90: #bdb8ae;
+
+	--background-color: #1f1b17;   /* very dark, slightly warm brown */
+	--code-background: #29241f;
+
+	--text-color: #f2efe8;
+	--heading-color: #f2efe8;
+	--text-color-link: #f2efe8;
+	--text-color-link-visited: #f2efe8;
+
+	--selection-background: #4f6b4a;
+	--selection-color: var(--color-white);
+}
+
+/* Fade between light and dark mode. The toggle button adds .theme-fading
+ * only while switching, so hovers and page loads stay instant. */
+.theme-fading,
+.theme-fading *,
+.theme-fading *::before,
+.theme-fading *::after {
+	transition:
+		background-color .5s ease,
+		color .5s ease,
+		border-color .5s ease,
+		outline-color .5s ease,
+		text-decoration-color .5s ease !important;
+}
+/* Skip the fade for visitors who have asked their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+	.theme-fading,
+	.theme-fading *,
+	.theme-fading *::before,
+	.theme-fading *::after {
+		transition: none !important;
 	}
 }
 
@@ -58,6 +112,15 @@ html {
 }
 body {
 	max-width: 40em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: var(--heading-color);
+}
+
+::selection {
+	background-color: var(--selection-background);
+	color: var(--selection-color);
 }
 
 /* https://www.a11yproject.com/posts/how-to-hide-content/ */
@@ -190,6 +253,15 @@ pre:not([class*="language-"]) {
 code {
 	word-break: break-all;
 }
+/* White "inset" for code that isn't syntax-highlighted */
+pre:not([class*="language-"]),
+:not(pre) > code:not([class*="language-"]) {
+	background-color: var(--code-background);
+	border-radius: 3px;
+}
+:not(pre) > code:not([class*="language-"]) {
+	padding: .1em .3em;
+}
 
 /* Header */
 header {
@@ -217,6 +289,40 @@ header {
 	margin: 0;
 	list-style: none;
 }
+/* Light/dark toggle button */
+.theme-toggle {
+	font: inherit;
+	font-size: .875em;
+	color: var(--text-color);
+	background: transparent;
+	border: 1px solid var(--color-gray-50);
+	border-radius: 999px;
+	padding: .2em .75em;
+	cursor: pointer;
+	/* Stack both labels in one cell so the button is always as wide as the longer one */
+	display: inline-grid;
+}
+.theme-toggle[hidden] {
+	display: none;
+}
+.theme-toggle-label {
+	grid-area: 1 / 1;
+	text-align: center;
+}
+/* Show only the label for the mode you'd switch to; the other keeps its space but is invisible */
+:root:not([data-theme="dark"]) .theme-toggle-label[data-for="dark"],
+:root[data-theme="dark"] .theme-toggle-label[data-for="light"] {
+	visibility: hidden;
+}
+.theme-toggle:hover {
+	color: var(--text-color-link-active);
+	border-color: currentColor;
+}
+.theme-toggle:focus-visible {
+	outline: 2px solid var(--text-color-link-active);
+	outline-offset: 2px;
+}
+
 .nav-item {
 	display: inline-block;
 }
