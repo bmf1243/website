@@ -35,15 +35,6 @@
 
 		{#- Renders the CSS bundle using a separate file, if you can't set CSP directive style-src: 'unsafe-inline' #}
 		{#- <link rel="stylesheet" href="{% getBundleFileUrl "css" %}"> #}
-
-		{#- Apply the saved light/dark choice before the page draws, so it doesn't flash. Light is the default. #}
-		<script eleventy:ignore>
-			try {
-				if (localStorage.getItem("theme") === "dark") {
-					document.documentElement.dataset.theme = "dark";
-				}
-			} catch (e) {}
-		</script>
 	</head>
 	<body>
 		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
@@ -60,41 +51,6 @@
 				{%- endfor %}
 				</ul>
 			</nav>
-
-			{#- Light/dark toggle. Hidden until the script below runs, so it never shows as a dead button. #}
-			{#- Both labels sit in the same spot, and the hidden one still takes up space, so the button keeps one width in both modes. #}
-			<button type="button" class="theme-toggle" hidden>
-				<span class="theme-toggle-label" data-for="light">☾ Dark mode</span>
-				<span class="theme-toggle-label" data-for="dark">☀ Light mode</span>
-			</button>
-			<script eleventy:ignore>
-				(function () {
-					var root = document.documentElement;
-					var button = document.querySelector(".theme-toggle");
-
-					var fadeTimer;
-
-					button.addEventListener("click", function () {
-						var next = root.dataset.theme === "dark" ? "light" : "dark";
-
-						// Turn on the color fade just for this switch (see .theme-fading in index.css)
-						root.classList.add("theme-fading");
-						clearTimeout(fadeTimer);
-						fadeTimer = setTimeout(function () {
-							root.classList.remove("theme-fading");
-						}, 600);
-
-						if (next === "dark") {
-							root.dataset.theme = "dark";
-						} else {
-							delete root.dataset.theme;
-						}
-						try { localStorage.setItem("theme", next); } catch (e) {}
-					});
-
-					button.hidden = false;
-				})();
-			</script>
 		</header>
 
 		<main id="main">

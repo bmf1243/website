@@ -4,6 +4,29 @@ const eleventyNavigation = {
 	order: 1
 };
 ---
+<script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
+
+<a href="/references/" class="art-link" title="See where this art comes from"><ascii-art id="random-art"></ascii-art></a>
+
+<script eleventy:ignore>
+	(function () {
+		// Add or remove options here. Each one can have its own look and size.
+		var choices = [
+			{ piece: "fern-fractal", look: "squares", size: "8" },
+			{ piece: "redwood-forest-light", look: "binary", size: "5" },
+			{ piece: "northern-lights", look: "binary", size: "9" },
+			{ piece: "campfire", look: "squares", size: "9" },
+			{piece: "snowy-cabin", look: "binary", size: "9"}
+		];
+
+		var pick = choices[Math.floor(Math.random() * choices.length)];
+		var art = document.getElementById("random-art");
+		art.setAttribute("look", pick.look);
+		art.setAttribute("size", pick.size);
+		art.setAttribute("piece", pick.piece);
+	})();
+</script>
+
 # Hi there!
 
 I am Benjamin Feldstein, and this section (and entire website) is still a work in progress :3
