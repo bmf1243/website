@@ -10,3 +10,7 @@
 .message-box ol {
 	margin-top: 0;
 }
+
+:root[data-theme="light"] .message-box {
+	--color-message-box: #e2eed9;
+}

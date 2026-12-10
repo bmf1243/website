@@ -40,13 +40,14 @@
 	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
 }
 
-/* Theme colors: "reading a book" by lamplight
- * Dark mode only: a very dark, slightly warm brown page with off-white text.
- * Links are off-white too, and turn leather brown when hovered.
- * Muted green is a small accent (header rule, text selection).
+/* Theme colors: "reading a book"
+ * Dark mode (default, "by lamplight"): a very dark, slightly warm brown page with off-white text.
+ * Light mode (from the toggle button): warm paperwhite page with black text.
+ * In both, links match the text and turn leather brown when hovered.
+ * Green is a small accent (header rule, text selection).
  */
 :root {
-	/* Always dark: also keeps scrollbars and form controls dark */
+	/* Dark by default: also keeps scrollbars and form controls dark */
 	color-scheme: dark;
 
 	/* Palette */
@@ -76,6 +77,51 @@
 	--selection-color: var(--color-white);
 
 	--syntax-tab-size: 2;
+}
+
+
+/* Light mode: turned on with the toggle button in the header. */
+:root[data-theme="light"] {
+	color-scheme: light;
+
+	--color-gray-20: #cfe3c6;        /* soft pastel green header rule */
+	--color-gray-50: #c0c0c0;
+	--color-gray-90: #4a4a4a;        /* dates, secondary text */
+
+	--background-color: #fbf7ef;     /* warm paperwhite */
+	--code-background: var(--color-white);
+
+	--text-color: #111111;           /* black text */
+	--heading-color: #111111;
+	--text-color-link: #111111;
+	--text-color-link-visited: #111111;
+	/* hover stays leather brown (--color-leather), same as dark mode */
+
+	--selection-background: #cfe3c6;
+	--selection-color: #111111;
+}
+
+/* Fade between dark and light mode. The toggle button adds .theme-fading
+ * only while switching, so hovers and page loads stay instant. */
+.theme-fading,
+.theme-fading *,
+.theme-fading *::before,
+.theme-fading *::after {
+	transition:
+		background-color .5s ease,
+		color .5s ease,
+		border-color .5s ease,
+		outline-color .5s ease,
+		text-decoration-color .5s ease !important;
+}
+/* Skip the fade for visitors who have asked their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+	.theme-fading,
+	.theme-fading *,
+	.theme-fading *::before,
+	.theme-fading *::after {
+		transition: none !important;
+	}
 }
 
 
@@ -332,6 +378,48 @@ header {
 	margin: 0;
 	list-style: none;
 }
+
+/* Light/dark toggle button */
+.theme-toggle {
+	font: inherit;
+	font-size: .875em;
+	color: var(--text-color);
+	background: transparent;
+	border: 1px solid var(--color-gray-50);
+	border-radius: 999px;
+	padding: .2em .75em;
+	cursor: pointer;
+	/* Stack both labels in one cell so the button is always as wide as the longer one */
+	display: inline-grid;
+	transition:
+		color .25s ease,
+		border-color .25s ease;
+}
+.theme-toggle[hidden] {
+	display: none;
+}
+.theme-toggle-label {
+	grid-area: 1 / 1;
+	text-align: center;
+}
+/* Show only the label for the mode you'd switch to; the other keeps its space but is invisible */
+:root:not([data-theme="light"]) .theme-toggle-label[data-for="light"],
+:root[data-theme="light"] .theme-toggle-label[data-for="dark"] {
+	visibility: hidden;
+}
+.theme-toggle:hover {
+	color: var(--text-color-link-active);
+	border-color: currentColor;
+}
+.theme-toggle:focus-visible {
+	outline: 2px solid var(--text-color-link-active);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.theme-toggle {
+		transition: none;
+	}
+}
 .nav-item {
 	display: inline-block;
 }
@@ -467,12 +555,35 @@ header {
 }
 
 
-/* Home page ASCII art: centered, and a link to the References page.
- * The art is drawn in the link's color, so it turns leather brown on hover like other links. */
+/* ASCII art (home and journal pages): centered, and a link to the References page.
+ * The art is drawn in the link's color, so it turns leather brown on hover like other links.
+ * The art itself always keeps the dark mode look (dark background, off-white ink).
+ * Around it is a thin frame that's the opposite of the page:
+ * off-white paperwhite in dark mode, dark brown in light mode. */
 .art-link {
 	display: block;
 	width: fit-content;
 	margin-inline: auto;
+	background-color: #fbf7ef;       /* frame in dark mode: light mode's paperwhite */
+	border-radius: 3px;
+	padding: 5px;                    /* frame thickness, even on all four sides */
+}
+:root[data-theme="light"] .art-link {
+	background-color: #1f1b17;       /* frame in light mode: dark mode's page color */
+}
+/* The art is inline by default, which leaves a gap below it for text descenders;
+ * as a block it fits the frame exactly, so the frame is the same on every side. */
+.art-link ascii-art {
+	display: block;
+	background-color: #1f1b17;       /* the art's own background: always dark */
+}
+a.art-link[href],
+a.art-link[href]:visited {
+	color: #f2efe8;                  /* dark mode text color */
+}
+a.art-link[href]:hover,
+a.art-link[href]:active {
+	color: var(--color-leather);
 }
 .art-link:focus-visible {
 	outline: 2px solid var(--text-color-link-active);
